@@ -3,6 +3,7 @@
 	--btn-height: 50px;
 	--large-font-size: 48px;
 	--bg-color: rgb(36, 31, 49);
+	--accent-color: rgb(145, 65, 172);
 }
 
 @font-face {
@@ -56,6 +57,26 @@ header {
 	gap: var(--indent);
 }
 
+button, input {
+	min-height: var(--btn-height);
+	border-radius: 10px;
+	font: bold 16px 'Noto Sans';
+}
+
+button {
+	color: white;
+	background-color: var(--btn-color);
+	border: none;
+}
+
+button:hover {
+	background-color: var(--btn-hover-color);
+}
+
+button:active {
+	background-color: var(--btn-active-color);
+}
+
 #open-sidebar {
 	border-radius: 50%;
 }
@@ -76,34 +97,14 @@ header {
 	font-size: var(--large-font-size);
 }
 
-input, button {
-	min-height: var(--btn-height);
-	border-radius: 10px;
-	font: bold 16px 'Noto Sans';
-}
-
 input {
 	color: black;
 	background-color: rgb(246, 245, 244);
-	border: 2px solid rgb(145, 65, 172);
-}
-
-button {
-	color: white;
-	background-color: var(--btn-color);
-	border: none;
-}
-
-button:hover {
-	background-color: var(--btn-hover-color);
-}
-
-button:active {
-	background-color: var(--btn-active-color);
+	border: 2px solid var(--accent-color);
 }
 
 #check {
-	--btn-color: rgb(145, 65, 172);
+	--btn-color: var(--accent-color);
 	--btn-hover-color: rgb(129, 61, 156);
 	--btn-active-color: rgb(97, 53, 131);
 }
@@ -137,8 +138,8 @@ button:active {
 #sidebar {
 	position: absolute;
 	top: 0;
-	left: -300px;
-	width: 300px;
+	left: min(-300px, -100%);
+	width: min(300px, 100%);
 	height: 100%;
 	box-sizing: border-box;
 	background-color: var(--bg-color);
@@ -146,16 +147,9 @@ button:active {
 	transition: left 0.3s ease;
 }
 
-@media (max-width: 300px) {
-	#sidebar {
-		left: -100%;
-		width: 100%;
-	}
-}
-
 #sidebar.open {
 	left: 0;
-	border: 2px solid rgb(145, 65, 172);
+	border: 2px solid var(--accent-color);
 	border-left: none;
 }
 
@@ -174,7 +168,7 @@ button:active {
 }
 
 #mode-buttons button.selected {
-	background-color: rgb(145, 65, 172);
+	background-color: var(--accent-color);
 }
 
 #github {
@@ -186,7 +180,6 @@ button:active {
 	display: flex;
 	flex-direction: column;
 	gap: 50px;
-	color: white;
 	justify-content: center;
 	align-items: center;
 	text-align: center;
