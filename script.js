@@ -172,6 +172,8 @@ function checkExample() {
 		correctAnswer = a / b;
 	}
 
+	if (answerInput.value === '') return;
+
 	if (Number(answerInput.value) === correctAnswer) {
 		document.getElementById('correctly-sound').play();
 		correctlyOverlay.hidden = false;
@@ -184,7 +186,6 @@ function checkExample() {
 		solvedSpan.textContent = solved;
 
 		nextExample();
-	} else if (answerInput.value === '') {
 	} else {
 		document.getElementById('wrongly-sound').play();
 		wronglyOverlay.hidden = false;
