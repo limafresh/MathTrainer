@@ -2,7 +2,7 @@
 
 ![Static Badge](https://img.shields.io/badge/Mobile-friendly-purple)
 
-An interactive online math trainer for kids — practice solving math examples with ease on any device!
+An interactive online math trainer for kids — practice solving math problems with ease on any device!
 
 ## Features
 
@@ -17,7 +17,7 @@ An interactive online math trainer for kids — practice solving math examples w
 
 ## How to use
 
-The app generates random math examples.
+The app generates random math problems.
 
 Enter the correct answer and click **CHECK** to see if you're right!
 

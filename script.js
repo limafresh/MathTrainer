@@ -1,4 +1,4 @@
-const exampleSpan = document.getElementById('example');
+const problemSpan = document.getElementById('problem');
 const answerInput = document.getElementById('answer-input');
 const checkButton = document.getElementById('check');
 const skipButton = document.getElementById('skip');
@@ -23,7 +23,7 @@ const browserLanguage = navigator.language.slice(0, 2);
 let t = {};
 
 document.addEventListener('keydown', event => {
-	if (event.key === 'Enter') checkExample();
+	if (event.key === 'Enter') checkProblem();
 });
 
 document.getElementById('open-sidebar').addEventListener('click', () => {
@@ -33,11 +33,11 @@ document.getElementById('open-sidebar').addEventListener('click', () => {
 document.getElementById('close-sidebar').addEventListener('click', closeSidebar);
 document.getElementById('sidebar-overlay').addEventListener('click', closeSidebar);
 
-checkButton.addEventListener('click', checkExample);
+checkButton.addEventListener('click', checkProblem);
 skipButton.addEventListener('click', () => {
 	skipped++;
 	skippedSpan.textContent = skipped;
-	nextExample();
+	nextProblem();
 });
 
 fetch('translations.json')
@@ -52,9 +52,9 @@ fetch('translations.json')
 
 			answerInput.placeholder = t['Enter the answer...'];
 			checkButton.textContent = t['CHECK'];
-			skipButton.textContent = t['Skip this example'];
-			document.getElementById('skipped-text').textContent = t['Skipped examples: '];
-			document.getElementById('solved-text').textContent = t['Solved examples: '];
+			skipButton.textContent = t['Skip this problem'];
+			document.getElementById('skipped-text').textContent = t['Skipped problems: '];
+			document.getElementById('solved-text').textContent = t['Solved problems: '];
 			document.getElementById('mistakes-text').textContent = t['Mistakes: '];
 
 			document.getElementById('correctly').textContent = t['Correctly'];
@@ -111,7 +111,7 @@ function changeMode(newSign, newLimit, modeName, targetButton) {
 
 	document.getElementById('mode-name').textContent = modeName;
 
-	generateExample();
+	generateProblem();
 	resetCounters();
 	closeSidebar();
 
@@ -124,7 +124,7 @@ function changeMode(newSign, newLimit, modeName, targetButton) {
 	targetButton.classList.toggle('selected');
 }
 
-function generateExample() {
+function generateProblem() {
 	a = Math.floor((Math.random() * 90 + 10) / (100 / limit));
 	b = Math.floor((Math.random() * 90 + 10) / (100 / limit));
 
@@ -137,8 +137,8 @@ function generateExample() {
 	}
 }
 
-function updateExampleText() {
-	exampleSpan.textContent = `${a}${sign}${b}=`;
+function updateProblemText() {
+	problemSpan.textContent = `${a}${sign}${b}=`;
 	answerInput.value = '';
 }
 
@@ -147,19 +147,19 @@ function resetCounters() {
 	solved = 0;
 	mistakes = 0;
 
-	updateExampleText();
+	updateProblemText();
 
 	skippedSpan.textContent = skipped;
 	solvedSpan.textContent = solved;
 	mistakesSpan.textContent = mistakes;
 }
 
-function nextExample() {
-	generateExample();
-	updateExampleText();
+function nextProblem() {
+	generateProblem();
+	updateProblemText();
 }
 
-function checkExample() {
+function checkProblem() {
 	let correctAnswer;
 
 	if (sign === '+') {
@@ -185,7 +185,7 @@ function checkExample() {
 		solved++;
 		solvedSpan.textContent = solved;
 
-		nextExample();
+		nextProblem();
 	} else {
 		document.getElementById('wrongly-sound').play();
 		wronglyOverlay.hidden = false;
@@ -198,6 +198,6 @@ function checkExample() {
 		mistakes++;
 		mistakesSpan.textContent = mistakes;
 
-		nextExample();
+		nextProblem();
 	}
 }

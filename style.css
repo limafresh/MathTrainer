@@ -46,7 +46,7 @@ body {
 	padding: var(--indent);
 }
 
-#main, #example, #counters {
+#main, #problem, #counters {
 	flex: 1;
 }
 
@@ -91,7 +91,7 @@ button:active {
 	--btn-active-color: rgb(94, 92, 100);
 }
 
-#example {
+#problem {
 	display: flex;
 	align-items: center;
 	font-size: var(--large-font-size);
