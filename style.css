@@ -138,17 +138,19 @@ input {
 #sidebar {
 	position: absolute;
 	top: 0;
-	left: min(-300px, -100%);
-	width: min(300px, 100%);
+	left: 0;
+	width: 300px;
+	max-width: 100%;
 	height: 100%;
 	box-sizing: border-box;
 	background-color: var(--bg-color);
 	border-radius: 0 10px 10px 0;
-	transition: left 0.3s ease;
+	transform: translateX(-100%);
+	transition: transform 0.3s ease;
 }
 
 #sidebar.open {
-	left: 0;
+	transform: translateX(0);
 	border: 2px solid var(--accent-color);
 	border-left: none;
 }
