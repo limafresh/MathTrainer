@@ -172,6 +172,7 @@ input {
 }
 
 #github {
+	align-self: flex-start;
 	margin-top: auto;
 	color: gray;
 }
